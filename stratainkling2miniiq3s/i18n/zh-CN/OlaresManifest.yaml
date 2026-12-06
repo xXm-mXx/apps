@@ -3,9 +3,7 @@ metadata:
   description: "通过 Strata 本地运行的 Thinking Machines Inkling-2-Mini 3.5 位 GSQ-RCO IQ3_S 版本，适用于编程与工具调用"
 spec:
   upgradeDescription: |
-    将 Inkling 引擎更新至 0.1.71（镜像标签 `0.2.23-inkling0.1.71-cuda13`，Strata 0.2.23）：包含 IQ3_S 预填充内核、多用户等待时回复更早开始和 K/V 自动放置。加入用此文件在 Olares One（RTX 5090 Laptop，24 GB）上的实测数值以及实测的最低 GPU 显存请求量。模型文件和设置无变化。
-
-    [Strata v0.2.23](https://github.com/Niko1221/Strata/releases/tag/v0.2.23)
+    修复模型已下载后应用仍因“磁盘空间不足”无法恢复的问题：所需存储现反映已安装状态；新增磁盘守卫会在重新下载模型前检查可用空间，不足时在 Model Console 中明确报错，而不是写满磁盘。
   fullDescription: |
     Thinking Machines Inkling-2-Mini 是一款 26.4B 总参数的循环混合专家（Looped MoE）模型（单轮激活 3.4B 参数，48 次虚拟层访问等效激活 5.4B），专为智能体软件工程、工具调用与快速直接响应打造。本应用通过专用 C++/CUDA 引擎 `strata-inkling` 在本地运行 ISTA-DASLab 的 GSQ-RCO IQ3_S GGUF。
 

@@ -3,9 +3,7 @@ metadata:
   description: "Thinking Machines Inkling-2-Mini en la version de 3,5 bits GSQ-RCO IQ3_S para programacion y uso de herramientas, en local con Strata"
 spec:
   upgradeDescription: |
-    Actualiza el motor Inkling a 0.1.71 (etiqueta de imagen `0.2.23-inkling0.1.71-cuda13`, Strata 0.2.23): kernels de prefill para IQ3_S, respuestas que empiezan antes cuando hay muchos usuarios esperando y colocacion automatica de la cache K/V. Anade los valores medidos con este archivo en el Olares One (RTX 5090 Laptop, 24 GB) y la menor solicitud de memoria de GPU medida. Sin cambios en los archivos del modelo ni en los ajustes.
-
-    [Strata v0.2.23](https://github.com/Niko1221/Strata/releases/tag/v0.2.23)
+    La aplicación no podía reanudarse con «Espacio de disco insuficiente» aunque el modelo ya se había descargado. El almacenamiento requerido ahora refleja la aplicación instalada; una nueva comprobación verifica el espacio libre antes de descargar el modelo de nuevo y falla de forma clara en la Model Console en lugar de llenar el disco.
   fullDescription: |
     Thinking Machines Inkling-2-Mini es un modelo Looped MoE de 26,4B parametros disenado para ingenieria de software agentica, uso de herramientas y respuestas directas rapidas. Esta aplicacion ejecuta localmente el GGUF GSQ-RCO IQ3_S de ISTA-DASLab con el motor dedicado `strata-inkling`.
 
