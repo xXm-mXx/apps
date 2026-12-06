@@ -3,7 +3,7 @@ metadata:
   description: "Tencent Hy4-Flash SQ-64 pour chat multimodal, raisonnement et appels d'outils, en local avec Strata"
 spec:
   upgradeDescription: |
-    La fiche du Market et les points d’accès au modèle affichent désormais le nom Hy4 Flash SQ-64 (Strata). La fiche du modèle propose deux niveaux d’effort de raisonnement, `high` et `max`, avec `high` par défaut.
+    L’application ne pouvait pas reprendre avec « Espace disque insuffisant » alors que le modèle était déjà téléchargé. Le stockage requis reflète désormais l’application installée ; une nouvelle vérification contrôle l’espace libre avant tout nouveau téléchargement du modèle et échoue clairement dans la Model Console au lieu de saturer le disque.
   fullDescription: |
     Tencent Hy4-Flash est un modèle d'IA multimodal Mixture-of-Experts de 220 milliards de paramètres (12B actifs par token et 63,4B dans 4 modules de recherche Engram) conçu pour répondre aux questions, analyser des images, raisonner et appeler des outils. Cette application exécute localement l'édition quantifiée native `.strata` v1.0 `SQ-64` avec le moteur C++/CUDA dédié `strata-hy4`.
 

@@ -3,7 +3,7 @@ metadata:
   description: "通过 Strata 本地运行的腾讯 Hy4-Flash SQ-64，支持图文理解、深度思考与工具调用"
 spec:
   upgradeDescription: |
-    应用市场和模型入口统一显示为 Hy4 Flash SQ-64 (Strata)。模型卡列出 `high` 和 `max` 两档推理强度，默认使用 `high`。
+    修复模型已下载后应用仍因“磁盘空间不足”无法恢复的问题：所需存储现反映已安装状态；新增磁盘守卫会在重新下载模型前检查可用空间，不足时在 Model Console 中明确报错，而不是写满磁盘。
   fullDescription: |
     Tencent Hy4-Flash 是腾讯推出的 220B 总参数混合专家（MoE）多模态大模型（每 token 激活 12B 参数，其中 63.4B 参数位于 4 个 Engram 查找模块中），支持问答生成、图像理解、深度推理与工具调用。本应用通过专用 C++/CUDA 推理引擎 `strata-hy4` 在本地运行 Strata 原生 `.strata` v1.0 `SQ-64` 量化版本。
 

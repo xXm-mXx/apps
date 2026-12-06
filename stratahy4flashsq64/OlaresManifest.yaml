@@ -7,7 +7,7 @@ metadata:
   description: "Tencent Hy4-Flash SQ-64 for multimodal chat, reasoning, and tool calling, powered locally by Strata"
   appid: stratahy4flashsq64
   title: Hy4 Flash SQ-64 (Strata)
-  version: 0.0.7
+  version: 0.0.8
   categories:
   - AI
   - models
@@ -45,7 +45,7 @@ spec:
   onlyAdmin: true
   versionName: Hy4 Flash SQ-64
   upgradeDescription: |
-    The Market listing and model entrances now use the name Hy4 Flash SQ-64 (Strata). The model card lists `high` and `max` as reasoning effort options, with `high` as the default.
+    The app could not be resumed with "Insufficient disk space" although the model had already been downloaded. Required storage now reflects the installed app; a new disk guard checks free space before a fresh model download and fails clearly in the Model Console instead of filling the disk.
   fullDescription: |
     Tencent Hy4-Flash is a 220B-parameter Mixture-of-Experts multimodal AI model (12B active parameters per token, with 63.4B parameters in 4 Engram lookup modules) for answering questions, understanding images, reasoning, and calling tools. This app runs Strata's native `.strata` v1.0 `SQ-64` quantized edition locally using the dedicated `strata-hy4` C++/CUDA engine.
 
@@ -95,7 +95,7 @@ spec:
   - mode: nvidia
     limitedCpu: '20'
     requiredCpu: 1600m
-    requiredDisk: 160Gi
+    requiredDisk: 1Gi
     limitedDisk: 220Gi
     requiredMemory: 51Gi
     limitedMemory: 69Gi

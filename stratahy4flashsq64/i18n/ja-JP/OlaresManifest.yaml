@@ -3,7 +3,7 @@ metadata:
   description: "Strataでローカル実行する、画像理解・推論・ツール呼び出し対応のTencent Hy4-Flash SQ-64"
 spec:
   upgradeDescription: |
-    Market とモデルの各入口での表示名を「Hy4 Flash SQ-64 (Strata)」に統一しました。モデルカードに記載されている推論の強度は `high` と `max` の2段階で、既定値は `high` です。
+    モデルのダウンロード完了後に「ディスク容量不足」で再開できない問題を修正しました。必要ストレージはインストール済みの状態を反映するようになり、新しいディスクガードがモデル再ダウンロード前に空き容量を確認し、ディスクを圧迫する代わりに Model Console で明確にエラーを表示します。
   fullDescription: |
     Tencent Hy4-Flashは、質問応答、画像理解、推論、ツール呼び出しに対応する総パラメータ数220B（トークンあたり12B活性化、4つのEngramルックアップモジュールに63.4B）のマルチモーダルMixture-of-Experts AIモデルです。このアプリは、Strataのネイティブ `.strata` v1.0 `SQ-64` 量子化版を専用のC++/CUDAエンジン `strata-hy4` でローカル実行します。
 
