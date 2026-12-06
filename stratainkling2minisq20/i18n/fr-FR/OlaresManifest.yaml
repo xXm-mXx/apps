@@ -3,11 +3,7 @@ metadata:
   description: "Thinking Machines Inkling-2-Mini SQ-20 pour le codage agentique multimodal, l'utilisation d'outils et le service concurrent en local avec Strata"
 spec:
   upgradeDescription: |
-    Met a jour le moteur Inkling en 0.1.71 (etiquette d'image `0.2.23-inkling0.1.71-cuda13`, Strata 0.2.23) : les reponses commencent plus tot quand beaucoup d'utilisateurs attendent (dernier premier jeton avec 32 utilisateurs 20,4 s a 5,0 s) et deplace automatiquement le cache K/V vers la memoire systeme quand les experts ne tiendraient pas a cote.
-
-    Mesure sur l'Olares One (limite de 23 GiB emulee, contexte de 16K par utilisateur, 128 nouveaux jetons), moteur 0.1.71 contre 0.1.70 : une requete inchangee (moyenne de 6 prompts 201,4 tok/s, jetons identiques) ; prompt de 32K inchange (prefill 2 821 tok/s, decode 86,1). De bout en bout / stable en tok/s : 16 utilisateurs 234 / 465 a 314 / 456 ; 24 utilisateurs 112 / 259 a 286 / 391 ; 32 utilisateurs 104 / 227 a 310 / 474 . Dernier premier jeton avec 32 utilisateurs 20,4 s a 5,0 s. Les 3 072 experts restent sur la carte jusqu'a 32 utilisateurs. Meilleur niveau : 16 utilisateurs de bout en bout, 32 utilisateurs en regime stable. Cette application propose `--parallel 1..32` ; 64 utilisateurs ne sont pas proposes (les experts passent en mode hybride).
-
-    [Strata v0.2.23](https://github.com/Niko1221/Strata/releases/tag/v0.2.23)
+    L’application ne pouvait pas reprendre avec « Espace disque insuffisant » alors que le modèle était déjà téléchargé. Le stockage requis reflète désormais l’application installée ; une nouvelle vérification contrôle l’espace libre avant tout nouveau téléchargement du modèle et échoue clairement dans la Model Console au lieu de saturer le disque.
   fullDescription: |
     Thinking Machines Inkling-2-Mini est un modele multimodal Looped MoE de 26,4B parametres concu pour le developpement logiciel agentique, l'utilisation d'outils, les reponses directes rapides et la comprehension visuelle. Cette application execute localement l'edition native sans perte `.strata` v1.1 `SQ-20` via le moteur dedie `strata-inkling`.
 

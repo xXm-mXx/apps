@@ -3,11 +3,7 @@ metadata:
   description: "通过 Strata 本地运行的 Thinking Machines Inkling-2-Mini SQ-20，支持多模态智能体编程、工具调用与多请求并发服务"
 spec:
   upgradeDescription: |
-    将 Inkling 引擎更新至 0.1.71（镜像标签 `0.2.23-inkling0.1.71-cuda13`，Strata 0.2.23）：多用户等待时回复更早开始（32 用户时最后一个首 token 由 20.4 秒变为 5.0 秒），并在专家无法与 K/V 同时放入显存时自动把 K/V 缓存移到系统内存。
-
-    Olares One 上的实测（模拟 23 GiB 限制，每用户 16K 上下文，生成 128 个新 token），引擎 0.1.71 对比 0.1.70：单个请求不变（6 个提示的平均值 201.4 tok/s，token 一致）；32K 提示不变（预填充 2,821 tok/s，解码 86.1）。端到端 / 稳态 tok/s：16 用户 234 / 465 变为 314 / 456；24 用户 112 / 259 变为 286 / 391；32 用户 104 / 227 变为 310 / 474。32 用户时最后一个首 token 由 20.4 秒变为 5.0 秒。全部 3,072 个专家在最多 32 用户时都留在显卡上。最佳档位：端到端 16 用户，稳态 32 用户。本应用提供 `--parallel 1..32`；不提供 64 用户（专家会变为混合放置）。
-
-    [Strata v0.2.23](https://github.com/Niko1221/Strata/releases/tag/v0.2.23)
+    修复模型已下载后应用仍因“磁盘空间不足”无法恢复的问题：所需存储现反映已安装状态；新增磁盘守卫会在重新下载模型前检查可用空间，不足时在 Model Console 中明确报错，而不是写满磁盘。
   fullDescription: |
     Thinking Machines Inkling-2-Mini 是一款 26.4B 总参数的循环混合专家（Looped MoE）多模态模型（单轮激活 3.4B 参数，48 次虚拟层访问等效激活 5.4B），专为智能体软件工程、工具调用、快速直接响应与视觉理解打造。本应用通过专用 C++/CUDA 引擎 `strata-inkling` 在本地运行 Strata 原生 `.strata` v1.1 比特无损 `SQ-20` 版本。
 
